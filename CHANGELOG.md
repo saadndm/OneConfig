@@ -9,6 +9,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 - OSL configs: number options whose validator has `getMin()`/`getMax()` show as sliders, with an optional `getStep()`
+- API: `PlayerHead` takes `layered`, `ring` and `ringWidth`. `ring` goes around the outside of the head, following the hat layer's edge on 3D heads
+
+### Changed
+- Player heads are drawn in 3D, with the hat layer slightly larger than the face like on the player model. Skins without a hat layer keep the rounded flat look
+- API: `PlayerHeadStack` leaves room around its heads for the hat layer and ring
 
 ### Fixed
 - OSL configs: enum options were missing and now show as dropdowns

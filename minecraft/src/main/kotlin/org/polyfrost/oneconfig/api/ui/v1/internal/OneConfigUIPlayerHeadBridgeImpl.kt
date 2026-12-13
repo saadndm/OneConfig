@@ -3,8 +3,15 @@
 
 package org.polyfrost.oneconfig.api.ui.v1.internal
 
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.unit.Dp
 import java.util.UUID
 import java.util.WeakHashMap
+import org.polyfrost.compose.minecraft.mc.McHeadStyle
+import org.polyfrost.compose.minecraft.mc.McPlayerFace
 import org.polyfrost.compose.minecraft.mc.McPlayerFaces
 import org.polyfrost.compose.minecraft.mc.McSkinLayers
 import org.polyfrost.compose.minecraft.mc.McSkinLayersResult
@@ -40,6 +47,11 @@ class OneConfigUIPlayerHeadBridgeImpl : OneConfigUIPlayerHeadBridge {
         is McSkinLayersResult.Loaded -> PlayerSkinLayersResult.Loaded(wrap(result.layers))
         McSkinLayersResult.Pending -> PlayerSkinLayersResult.Pending
         McSkinLayersResult.Unreadable -> PlayerSkinLayersResult.Unreadable
+    }
+
+    @Composable
+    override fun Face(id: UUID, modifier: Modifier, size: Dp, shape: Shape, layered: Boolean, ring: Color?, ringWidth: Dp) {
+        McPlayerFace(id, if (layered) McHeadStyle.LAYERED else McHeadStyle.FLAT, modifier, size, shape = shape, ring = ring, ringWidth = ringWidth)
     }
 
     private fun wrap(layers: McSkinLayers): PlayerSkinLayers =

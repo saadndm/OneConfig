@@ -50,7 +50,7 @@ class OneConfigUIPlayerHeadBridgeImpl : OneConfigUIPlayerHeadBridge {
     }
 
     @Composable
-    override fun Face(id: UUID, modifier: Modifier, size: Dp, shape: Shape, layered: Boolean, ring: Color?, ringWidth: Dp) {
+    override fun Face(id: UUID?, modifier: Modifier, size: Dp, shape: Shape, layered: Boolean, ring: Color?, ringWidth: Dp) {
         McPlayerFace(id, if (layered) McHeadStyle.LAYERED else McHeadStyle.FLAT, modifier, size, shape = shape, ring = ring, ringWidth = ringWidth)
     }
 

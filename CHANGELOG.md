@@ -17,6 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 - OSL configs: enum options were missing and now show as dropdowns
+- Fixed your own player head still showing the previous account after switching accounts
 
 ## [1.11.3] - 2026-12-14
 
